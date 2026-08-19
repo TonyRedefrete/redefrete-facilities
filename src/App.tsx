@@ -98,7 +98,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
     setCargando(true);
     let query = supabase.from('Solicitacoes').select('*').order('id', { ascending: false });
     
-    // Filtrar según el rol
     if (perfil?.role === 'empleado') {
       query = query.eq('Solicitante', usuario.email);
     } else if (perfil?.role === 'gestor' && perfil.area) {
@@ -165,7 +164,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
     setCargandoSenha(false);
   };
 
-  // Permisos
   const puedeEditar = perfil?.role === 'admin' || perfil?.role === 'gestor';
   const puedeEliminar = perfil?.role === 'admin';
   const puedeCambiarStatus = perfil?.role === 'admin' || perfil?.role === 'gestor';
@@ -195,7 +193,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 relative">
-      {/* Header */}
       <header className="bg-red-600 text-white shadow-lg sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -251,7 +248,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
         </div>
       </header>
 
-      {/* Modal Cambiar Contraseña */}
       {mostrarModalSenha && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
@@ -287,7 +283,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
           </p>
         </div>
 
-        {/* Formulario */}
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-8">
           <h3 className="text-lg font-bold text-gray-800 mb-4"> {editandoId !== null ? 'Editar' : 'Nova'} Solicitação</h3>
           <form onSubmit={handleSubmit}>
@@ -335,7 +330,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
           </form>
         </div>
 
-        {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-gradient-to-br from-amber-400 to-orange-500 p-5 rounded-lg shadow-md text-white">
             <div className="flex justify-between items-center">
@@ -363,7 +357,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
           </div>
         </div>
 
-        {/* Gráficos */}
         {solicitudes.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
             <div className="lg:col-span-2 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
@@ -389,7 +382,9 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
               <ResponsiveContainer width="100%" height={280}>
                 <PieChart>
                   <Pie data={datosPorArea} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={3} dataKey="value">
-                    {datosPorArea.map((entry, index) => (<Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />))}
+                    {datosPorArea.map((_, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
                   </Pie>
                   <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }} />
                   <Legend layout="vertical" verticalAlign="middle" align="right" wrapperStyle={{ fontSize: '12px' }} />
@@ -399,7 +394,6 @@ function Dashboard({ usuario, perfil }: { usuario: any; perfil: Perfil | null })
           </div>
         )}
 
-        {/* Tabla */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200 bg-gray-50 flex justify-between items-center">
             <h3 className="text-lg font-bold text-gray-800">📋 Solicitações Recentes</h3>
